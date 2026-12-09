@@ -9,13 +9,17 @@ public class Remains {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
-    private long id;
+    private Long id;
 
     @Column(nullable = false, length = 100)
     private String name;
 
     @Column(nullable = false)
     private LocalDateTime remainDate;
+
+    public Long getId() {
+        return id;
+    }
 
     public String getName() {
         return name;
