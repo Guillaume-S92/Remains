@@ -1,21 +1,22 @@
 package com.practicebusiness.practice.entity;
 
+
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
 @Entity
 public class Remains {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
     private Long id;
 
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false)
     private String name;
 
     @Column(nullable = false)
-    private LocalDateTime remainDate;
+    private LocalDateTime remainsDate;
 
     public Long getId() {
         return id;
@@ -29,11 +30,11 @@ public class Remains {
         this.name = name;
     }
 
-    public LocalDateTime getRemainDate() {
-        return remainDate;
+    public LocalDateTime getRemainsDate() {
+        return remainsDate;
     }
 
-    public void setRemainDate(LocalDateTime remainDate) {
-        this.remainDate = remainDate;
+    public void setRemainsDate(LocalDateTime remainsDate) {
+        this.remainsDate = remainsDate;
     }
 }

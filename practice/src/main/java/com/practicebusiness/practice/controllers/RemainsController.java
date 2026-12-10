@@ -1,28 +1,44 @@
 package com.practicebusiness.practice.controllers;
 
+
 import com.practicebusiness.practice.entity.Remains;
 import com.practicebusiness.practice.service.RemainsService;
-import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/remains")
 public class RemainsController {
 
-    private final RemainsService remainsService;
+    private RemainsService remainsService;
 
-    public RemainsController (RemainsService remainsService){
+    public RemainsController(RemainsService remainsService){
         this.remainsService = remainsService;
     }
 
     @PostMapping
-    public ResponseEntity<Remains> addRemains(@Valid @RequestBody Remains remains){
-        Remains response = remainsService.createRemains(remains);
+    public ResponseEntity<Remains> createRemains(@RequestBody Remains remains){
+        Remains response = remainsService.newRemains(remains);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Remains> getRemainsById(@PathVariable Long id){
+        Remains response = remainsService.findRemainsById(id);
+
+        return ResponseEntity.ok(response);
+    }
+
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Remains> updateRemains(@PathVariable Long id, @RequestBody Remains updateRemains){
+        Remains reponse = remainsService.updateRemains(id, updateRemains);
+
+        return ResponseEntity.ok(reponse);
+    }
+
+
+
 }
