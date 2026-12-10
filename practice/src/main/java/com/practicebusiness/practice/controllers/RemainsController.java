@@ -7,11 +7,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/remains")
 public class RemainsController {
 
-    private RemainsService remainsService;
+    private final RemainsService remainsService;
 
     public RemainsController(RemainsService remainsService){
         this.remainsService = remainsService;
@@ -26,18 +28,31 @@ public class RemainsController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Remains> getRemainsById(@PathVariable Long id){
-        Remains response = remainsService.findRemainsById(id);
-
-        return ResponseEntity.ok(response);
+        Remains response = remainsService.findById(id);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
+    @GetMapping
+    public ResponseEntity<List<Remains>> getAllRemains(){
+        List<Remains> remains = remainsService.findAllRemains();
+        return ResponseEntity.ok(remains);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteRemains(@PathVariable Long id){
+        remainsService.deleteRemains(id);
+
+        return ResponseEntity.noContent().build();
+    }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Remains> updateRemains(@PathVariable Long id, @RequestBody Remains updateRemains){
-        Remains reponse = remainsService.updateRemains(id, updateRemains);
-
-        return ResponseEntity.ok(reponse);
+    public ResponseEntity<Remains> updatedRemains(@PathVariable Long id, @RequestBody Remains updatedRemains){
+        Remains response = remainsService.updatedRemains(id, updatedRemains);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
+
+
+
 
 
 

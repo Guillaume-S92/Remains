@@ -6,39 +6,47 @@ import com.practicebusiness.practice.repository.RemainsRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class RemainsService {
 
     private final RemainsRepository remainsRepository;
 
-    public RemainsService (RemainsRepository remainsRepository) {
+    public RemainsService(RemainsRepository remainsRepository){
         this.remainsRepository = remainsRepository;
     }
 
     public Remains newRemains(Remains remains){
-        Remains newRemains = new Remains();
+         Remains createRemains = new Remains();
 
-        newRemains.setName(remains.getName());
-        newRemains.setRemainsDate(LocalDateTime.now());
+         createRemains.setName(remains.getName());
+         createRemains.setRemainsDate(LocalDateTime.now());
 
-        return remainsRepository.save(newRemains);
+        return remainsRepository.save(createRemains);
+
+
     }
 
-    public Remains findRemainsById(Long id){
-    return  remainsRepository.findById(id).orElseThrow();
+    public Remains updatedRemains(Long id, Remains updatedRemains){
+        Remains remains = remainsRepository.findById(id).orElseThrow();
+
+        remains.setName(updatedRemains.getName());
+
+        return remainsRepository.save(remains);
     }
 
-    public Remains updateRemains(Long id, Remains updateRemains){
+    public void deleteRemains(Long id){
+        remainsRepository.deleteById(id);
+    }
 
-        Remains remains = remainsRepository
-                .findById(id)
-                .orElseThrow();
+    public Remains findById(Long id){
+       return remainsRepository.findById(id).orElseThrow();
 
-        remains.setName(updateRemains.getName());
+    }
 
-        return  remainsRepository.save(remains);
-
+    public List<Remains>  findAllRemains(){
+        return remainsRepository.findAll();
     }
 
 }
