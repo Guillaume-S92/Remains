@@ -3,6 +3,7 @@ package com.practicebusiness.practice.controllers;
 
 import com.practicebusiness.practice.entity.Remains;
 import com.practicebusiness.practice.service.RemainsService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,43 +16,40 @@ public class RemainsController {
 
     private final RemainsService remainsService;
 
-    public RemainsController(RemainsService remainsService){
+    public RemainsController( RemainsService remainsService){
         this.remainsService = remainsService;
     }
 
     @PostMapping
-    public ResponseEntity<Remains> createRemains(@RequestBody Remains remains){
-        Remains response = remainsService.newRemains(remains);
-
+    public ResponseEntity<Remains> createRemains(@Valid @RequestBody Remains remains){
+        Remains response = remainsService.NewRemains(remains);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Remains> getRemainsById(@PathVariable Long id){
-        Remains response = remainsService.findById(id);
+    @PutMapping("/{id}")
+    public ResponseEntity<Remains> updatedRemains(@PathVariable Long id,@Valid @RequestBody Remains updatedRemains){
+        Remains response = remainsService.updateRemains(id,updatedRemains);
         return ResponseEntity.status(HttpStatus.OK).body(response);
-    }
-
-    @GetMapping
-    public ResponseEntity<List<Remains>> getAllRemains(){
-        List<Remains> remains = remainsService.findAllRemains();
-        return ResponseEntity.ok(remains);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteRemains(@PathVariable Long id){
         remainsService.deleteRemains(id);
-
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.status(HttpStatus.OK).build();
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Remains> updatedRemains(@PathVariable Long id, @RequestBody Remains updatedRemains){
-        Remains response = remainsService.updatedRemains(id, updatedRemains);
-        return ResponseEntity.status(HttpStatus.OK).body(response);
+    @GetMapping("/{id}")
+    public ResponseEntity<Remains>  findById(@PathVariable Long id){
+        Remains response = remainsService.findById(id);
+
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-
+    @GetMapping
+    public ResponseEntity<List<Remains>> getAllRemains(){
+        List<Remains> response = remainsService.finallRemains();
+        return ResponseEntity.ok(response);
+    }
 
 
 
