@@ -1,2 +1,89 @@
 databaseChangeLog:
-  - 
+  - changeSet:
+      id : 001-create-remains
+      author: Guillaume S
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: remains
+      changes :
+      - createTable :
+          tableName: remains
+          columns :
+          - column:
+              name: id
+              type: BIGINT
+              autoIncrement: true
+              constraints:
+                primaryKey: true
+                nullable: false
+
+          - column :
+              name : name
+              type: VARCHAR(100)
+              constraints:
+                nullable: false
+
+          - column :
+              name : remains_date
+              type: DATETIME
+              constraints:
+                nullable: false
+
+  - changeSet:
+      id: 002-create-archaeologicalSite
+      author: Guillaume S
+      changes:
+        - createTable:
+            tableName: archaeological_site
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: location
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 003-add-site-id
+      author: Guillaume S
+      changes:
+        - addColumn:
+            tableName: remains
+            columns:
+              - column:
+                  name: site_id
+                  type: BIGINT
+                  constraints:
+                    nullable: true
+
+  - changeSet:
+      id: 004-add-site-foreign-key
+      author: Guillaume S
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: remains
+            baseColumnNames: site_id
+            referencedTableName: archaeological_site
+            referencedColumnNames: id
+            constraintName: fk_remains_archaeological_site
+
+
+
+
+
+

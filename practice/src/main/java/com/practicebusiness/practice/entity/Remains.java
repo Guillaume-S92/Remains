@@ -21,6 +21,19 @@ public class Remains {
     @Column(nullable = false)
     private LocalDateTime remainsDate;
 
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "site_id")
+    private ArchaeologicalSite site;
+
+    public ArchaeologicalSite getSite() {
+        return site;
+    }
+
+    public void setSite(ArchaeologicalSite site) {
+        this.site = site;
+    }
+
     public Long getId() {
         return id;
     }
@@ -39,5 +52,13 @@ public class Remains {
 
     public void setRemainsDate(LocalDateTime remainsDate) {
         this.remainsDate = remainsDate;
+    }
+
+    protected Remains(){
+    }
+
+    public Remains(String name) {
+        this.name = name;
+        this.remainsDate = LocalDateTime.now();
     }
 }

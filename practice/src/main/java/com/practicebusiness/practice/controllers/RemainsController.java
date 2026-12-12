@@ -1,6 +1,8 @@
 package com.practicebusiness.practice.controllers;
 
 
+import com.practicebusiness.practice.dto.RemainsRequest;
+import com.practicebusiness.practice.dto.RemainsResponse;
 import com.practicebusiness.practice.entity.Remains;
 import com.practicebusiness.practice.service.RemainsService;
 import jakarta.validation.Valid;
@@ -21,14 +23,14 @@ public class RemainsController {
     }
 
     @PostMapping
-    public ResponseEntity<Remains> createRemains(@Valid @RequestBody Remains remains){
-        Remains response = remainsService.NewRemains(remains);
+    public ResponseEntity<RemainsResponse> createRemains(@Valid @RequestBody RemainsRequest request){
+        RemainsResponse response = remainsService.newRemains(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Remains> updatedRemains(@PathVariable Long id,@Valid @RequestBody Remains updatedRemains){
-        Remains response = remainsService.updateRemains(id,updatedRemains);
+    public ResponseEntity<RemainsResponse> updatedRemains(@PathVariable Long id,@Valid @RequestBody RemainsRequest request){
+        RemainsResponse response = remainsService.updatedRemains(id,request);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
@@ -39,15 +41,15 @@ public class RemainsController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Remains>  findById(@PathVariable Long id){
-        Remains response = remainsService.findById(id);
+    public ResponseEntity<RemainsResponse>  findById(@PathVariable Long id){
+        RemainsResponse response = remainsService.findById(id);
 
-        return new ResponseEntity<>(response, HttpStatus.OK);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping
-    public ResponseEntity<List<Remains>> getAllRemains(){
-        List<Remains> response = remainsService.finallRemains();
+    public ResponseEntity<List<RemainsResponse>> getAllRemains(){
+        List<RemainsResponse> response = remainsService.findAllRemains();
         return ResponseEntity.ok(response);
     }
 
