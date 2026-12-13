@@ -36,7 +36,8 @@ public class RemainsService {
                 remains.getId(),
                 remains.getName(),
                 remains.getRemainsDate(),
-                remains.getSite() !=null ? remains.getSite().getId() : null
+                remains.getSite() !=null ? remains.getSite().getId() : null,
+                remains.getSite() !=null ? remains.getSite().getName() : null
 
         );
 
@@ -56,8 +57,8 @@ public class RemainsService {
 
     public List<RemainsResponse> findAllRemains() {
 
-        List<RemainsResponse> responses = remainsRepository.findAll().stream()
-                .map( remains  -> toResponse(remains))
+        List<RemainsResponse> responses = remainsRepository.findAllWithSite().stream()
+                .map( r  -> toResponse(r))
                 .toList();
 
         return responses;

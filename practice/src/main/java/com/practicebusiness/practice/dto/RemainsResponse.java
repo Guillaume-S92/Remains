@@ -10,7 +10,8 @@ public record RemainsResponse(
         Long id,
         String name,
         LocalDateTime dateRemains,
-        Long siteId
+        Long siteId,
+        String siteName
 
 ){
 }
